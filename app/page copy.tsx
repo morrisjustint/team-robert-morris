@@ -487,7 +487,7 @@ export default function TeamRobertMorris() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5">Phone Number</label>
-              <input type="tel" name="phone" className="input w-full" placeholder="(615) 555-0123" />
+              <input type="tel" name="phone" className="input w-full" placeholder="Your phone number" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5">What are you looking for?</label>
@@ -514,7 +514,7 @@ export default function TeamRobertMorris() {
         </div>
 
         <div className="text-center mt-10 text-sm text-[#4A5568]">
-          Or call us directly: <a href="tel:6155550123" className="font-medium text-[#0F1C2E] hover:underline">(615) 555-0123</a> &nbsp;•&nbsp; 
+          Or call us directly: <a href="tel:+19012403606" className="font-medium text-[#0F1C2E] hover:underline">(901) 240-3606</a> &nbsp;•&nbsp;
           <button onClick={() => alert("Calendly integration coming soon — we'll add direct booking links.")} className="font-medium text-[#0F1C2E] hover:underline">Schedule a 15-min chat</button>
         </div>
       </section>
@@ -545,7 +545,7 @@ export default function TeamRobertMorris() {
           <div className="md:col-span-4 text-sm">
             <div className="font-medium text-white mb-3">Our Commitment</div>
             <p className="leading-relaxed">We follow the National Association of Realtors® Code of Ethics and operate with full transparency. Your trust is our most important asset.</p>
-            <div className="mt-6 text-xs">© {new Date().getFullYear()} Team Robert Morris • Onward Realty</div>
+            <div className="mt-6 text-xs">© {new Date().getFullYear()} Team Robert Morris • Onward Real Estate</div>
           </div>
         </div>
       </footer>

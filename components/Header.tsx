@@ -82,11 +82,11 @@ export default function Header() {
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="tel:+16155551234"
+              href="tel:+19012403606"
               className="flex items-center gap-2 text-[#C5A46E] hover:text-white text-sm font-medium transition-colors"
             >
               <Phone size={15} />
-              (615) 555-1234
+              (901) 240-3606
             </a>
             <button
               onClick={() => handleNavClick('#contact')}
@@ -122,11 +122,11 @@ export default function Header() {
             ))}
             <div className="mt-3 flex flex-col gap-2 pt-3 border-t border-white/10">
               <a
-                href="tel:+16155551234"
+                href="tel:+19012403606"
                 className="flex items-center gap-2 text-[#C5A46E] text-base font-medium px-4 py-2"
               >
                 <Phone size={16} />
-                (615) 555-1234
+                (901) 240-3606
               </a>
               <button
                 onClick={() => handleNavClick('#contact')}
