@@ -5,7 +5,7 @@ import Image from 'next/image';
 import MeetTheCoreTeam from '@/components/MeetTheCoreTeam';
 import ServiceAreaMap from '@/components/ServiceAreaMap';
 import SiteFooter from '@/components/SiteFooter';
-import { submitNetlifyForm } from '@/lib/netlifyForms';
+import { submitLead } from '@/lib/submitLead';
 import { TEAM_PHONE_DISPLAY, TEAM_PHONE_TEL } from '@/lib/site';
 
 // Type for chat messages
@@ -91,7 +91,16 @@ export default function TeamRobertMorris() {
     setLeadStatus('submitting');
 
     try {
-      await submitNetlifyForm(form, 'contact');
+      const formData = new FormData(form);
+      await submitLead({
+        formType: 'contact',
+        name: String(formData.get('name') ?? ''),
+        email: String(formData.get('email') ?? ''),
+        phone: String(formData.get('phone') ?? ''),
+        interest: String(formData.get('interest') ?? ''),
+        message: String(formData.get('message') ?? ''),
+        botField: String(formData.get('bot-field') ?? ''),
+      });
       form.reset();
       setLeadStatus('success');
     } catch {
@@ -105,7 +114,12 @@ export default function TeamRobertMorris() {
     setNewsletterStatus('submitting');
 
     try {
-      await submitNetlifyForm(form, 'newsletter');
+      const formData = new FormData(form);
+      await submitLead({
+        formType: 'newsletter',
+        email: String(formData.get('email') ?? ''),
+        botField: String(formData.get('bot-field') ?? ''),
+      });
       form.reset();
       setNewsletterStatus('success');
     } catch {
@@ -521,8 +535,6 @@ export default function TeamRobertMorris() {
             </p>
           ) : (
             <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3" name="newsletter">
-              <input type="hidden" name="form-name" value="newsletter" />
-              <input type="hidden" name="subject" value="New newsletter signup from Team Robert Morris" />
               <p className="hidden" aria-hidden="true">
                 <label>
                   Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
@@ -571,8 +583,6 @@ export default function TeamRobertMorris() {
             </div>
           ) : (
             <form onSubmit={handleLeadForm} className="grid md:grid-cols-2 gap-x-6 gap-y-5" name="contact">
-              <input type="hidden" name="form-name" value="contact" />
-              <input type="hidden" name="subject" value="New website lead from Team Robert Morris" />
               <p className="hidden" aria-hidden="true">
                 <label>
                   Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />

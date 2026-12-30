@@ -84,6 +84,9 @@ const teamDescription =
 export const metadata = {
   title: teamTitle,
   description: teamDescription,
+  alternates: {
+    canonical: `${SITE_URL}/team`,
+  },
   openGraph: {
     title: teamTitle,
     description: teamDescription,

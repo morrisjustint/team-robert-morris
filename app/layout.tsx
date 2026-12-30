@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   title: 'Team Robert Morris | Middle Tennessee Real Estate Experts',
   description:
     'Trusted real estate experts helping families and first-time home buyers move smarter across Middle Tennessee — Franklin, Brentwood, Nolensville, Spring Hill, Murfreesboro, and beyond.',
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     title: 'Team Robert Morris | Middle Tennessee Real Estate',
     description:
