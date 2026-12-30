@@ -10,12 +10,21 @@ import {
 
 export const runtime = 'nodejs';
 
+function firstHeaderIp(value: string | null): string | null {
+  if (!value) return null;
+  const ip = value.split(',')[0]?.trim();
+  return ip || null;
+}
+
 function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0]?.trim() || 'unknown';
-  }
-  return request.headers.get('x-real-ip')?.trim() || 'unknown';
+  // Prefer platform-set headers. Do not trust a caller-supplied
+  // X-Forwarded-For first hop.
+  return (
+    firstHeaderIp(request.headers.get('x-vercel-forwarded-for')) ||
+    firstHeaderIp(request.headers.get('x-nf-client-connection-ip')) ||
+    firstHeaderIp(request.headers.get('x-real-ip')) ||
+    'unknown'
+  );
 }
 
 export async function POST(request: Request) {
@@ -32,7 +41,7 @@ export async function POST(request: Request) {
   }
 
   const ip = getClientIp(request);
-  if (isRateLimited(ip)) {
+  if (ip !== 'unknown' && isRateLimited(`ip:${ip}`)) {
     return NextResponse.json(
       { ok: false, error: 'Too many requests' },
       { status: 429 }
@@ -42,6 +51,13 @@ export async function POST(request: Request) {
   const validated = validateLead(body);
   if (!validated.ok) {
     return NextResponse.json({ ok: false, error: validated.error }, { status: 400 });
+  }
+
+  if (isRateLimited(`email:${validated.lead.email}`)) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many requests' },
+      { status: 429 }
+    );
   }
 
   const config = getLeadConfig();
