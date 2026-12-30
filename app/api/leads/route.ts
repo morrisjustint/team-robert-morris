@@ -17,9 +17,9 @@ function firstHeaderIp(value: string | null): string | null {
 }
 
 function getClientIp(request: Request): string {
-  // Trust only the current host's own client-IP header. A Netlify
-  // caller can supply x-vercel-forwarded-for, and a Vercel caller
-  // can supply Netlify's header.
+  // VERCEL is set at runtime. NETLIFY is build-only, so Netlify
+  // runtime is detected from the platform client-IP header, which
+  // Netlify sets and strips from caller requests.
   if (process.env.VERCEL) {
     return (
       firstHeaderIp(request.headers.get('x-vercel-forwarded-for')) ||
@@ -28,14 +28,14 @@ function getClientIp(request: Request): string {
     );
   }
 
-  if (process.env.NETLIFY) {
-    return (
-      firstHeaderIp(request.headers.get('x-nf-client-connection-ip')) ||
-      'unknown'
-    );
+  const netlifyIp = firstHeaderIp(
+    request.headers.get('x-nf-client-connection-ip')
+  );
+  if (netlifyIp) {
+    return netlifyIp;
   }
 
-  return firstHeaderIp(request.headers.get('x-real-ip')) || 'unknown';
+  return 'unknown';
 }
 
 export async function POST(request: Request) {
