@@ -35,12 +35,21 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: TEAM_NAME,
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Team Robert Morris | Middle Tennessee Real Estate',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Team Robert Morris | Middle Tennessee Real Estate',
     description:
       'Helping families move smarter across Middle Tennessee since day one.',
+    images: ['/og-image.png'],
   },
 };
 
