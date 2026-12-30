@@ -487,7 +487,7 @@ export default function TeamRobertMorris() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5">Phone Number</label>
-              <input type="tel" name="phone" className="input w-full" placeholder="(901) 240-3606" />
+              <input type="tel" name="phone" className="input w-full" placeholder="Your phone number" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1.5">What are you looking for?</label>
