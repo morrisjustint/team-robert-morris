@@ -4,6 +4,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import MeetTheCoreTeam from '@/components/MeetTheCoreTeam';
 import ServiceAreaMap from '@/components/ServiceAreaMap';
+import SiteFooter from '@/components/SiteFooter';
+import { submitNetlifyForm } from '@/lib/netlifyForms';
+import { TEAM_PHONE_DISPLAY, TEAM_PHONE_TEL } from '@/lib/site';
 
 // Type for chat messages
 interface ChatMessage {
@@ -19,6 +22,8 @@ export default function TeamRobertMorris() {
   ]);
   const [chatInput, setChatInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [leadStatus, setLeadStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const chatWindowRef = useRef<HTMLDivElement>(null);
   const floatingChatRef = useRef<HTMLDivElement>(null);
 
@@ -80,24 +85,32 @@ export default function TeamRobertMorris() {
     setIsMobileMenuOpen(false);
   };
 
-  const handleLeadForm = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleLeadForm = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const formData = new FormData(form);
+    setLeadStatus('submitting');
 
-    // In production: send to Supabase / Resend
-    console.log('Lead captured:', Object.fromEntries(formData));
-
-    alert("Thank you! We've received your request. A member of Team Robert Morris will reach out within 24 hours to help you personally.");
-    form.reset();
+    try {
+      await submitNetlifyForm(form, 'contact');
+      form.reset();
+      setLeadStatus('success');
+    } catch {
+      setLeadStatus('error');
+    }
   };
 
-  const handleNewsletter = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleNewsletter = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    console.log('Newsletter signup');
-    alert("Welcome! You're now subscribed to our weekly Middle Tennessee market updates and guides.");
-    form.reset();
+    setNewsletterStatus('submitting');
+
+    try {
+      await submitNetlifyForm(form, 'newsletter');
+      form.reset();
+      setNewsletterStatus('success');
+    } catch {
+      setNewsletterStatus('error');
+    }
   };
 
   const journeyOptions = [
@@ -502,17 +515,40 @@ export default function TeamRobertMorris() {
           <h2 className="heading-serif text-4xl tracking-[-0.02em] mb-4">Stay informed with weekly market insights</h2>
           <p className="text-white/70 mb-8">Simple updates on prices, inventory, and practical tips for buyers and sellers in Middle Tennessee. No spam.</p>
 
-          <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3">
-            <input
-              type="email"
-              placeholder="Your email address"
-              required
-              className="input flex-1 bg-white text-[#1A2A3A] placeholder:text-[#718096]"
-            />
-            <button type="submit" className="btn-gold px-10 py-3.5 rounded-full font-semibold whitespace-nowrap">
-              Subscribe Free
-            </button>
-          </form>
+          {newsletterStatus === 'success' ? (
+            <p className="text-lg text-white">
+              You&apos;re subscribed. We&apos;ll send weekly Middle Tennessee market updates to your inbox.
+            </p>
+          ) : (
+            <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3" name="newsletter">
+              <input type="hidden" name="form-name" value="newsletter" />
+              <input type="hidden" name="subject" value="New newsletter signup from Team Robert Morris" />
+              <p className="hidden" aria-hidden="true">
+                <label>
+                  Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
+              <input
+                type="email"
+                name="email"
+                placeholder="Your email address"
+                required
+                className="input flex-1 bg-white text-[#1A2A3A] placeholder:text-[#718096]"
+              />
+              <button
+                type="submit"
+                disabled={newsletterStatus === 'submitting'}
+                className="btn-gold px-10 py-3.5 rounded-full font-semibold whitespace-nowrap disabled:opacity-70"
+              >
+                {newsletterStatus === 'submitting' ? 'Subscribing…' : 'Subscribe Free'}
+              </button>
+            </form>
+          )}
+          {newsletterStatus === 'error' && (
+            <p className="text-sm text-red-200 mt-4" role="alert">
+              We couldn&apos;t complete your signup. Please try again or call {TEAM_PHONE_DISPLAY}.
+            </p>
+          )}
           <p className="text-xs text-white/50 mt-4">We respect your inbox. Unsubscribe anytime.</p>
         </div>
       </section>
@@ -526,96 +562,92 @@ export default function TeamRobertMorris() {
         </div>
 
         <div className="card p-10 md:p-14">
-          <form onSubmit={handleLeadForm} className="grid md:grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <label className="block text-sm font-medium mb-1.5">Full Name</label>
-              <input type="text" name="name" required className="input w-full" placeholder="Alex Rivera" />
+          {leadStatus === 'success' ? (
+            <div className="text-center py-8">
+              <h3 className="heading-serif text-3xl mb-3">Thank you — we received your request.</h3>
+              <p className="text-lg text-[#4A5568] max-w-xl mx-auto">
+                A member of Team Robert Morris will reach out within 24 hours to help you personally.
+              </p>
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5">Email Address</label>
-              <input type="email" name="email" required className="input w-full" placeholder="you@email.com" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5">Phone Number</label>
-              <input type="tel" name="phone" className="input w-full" placeholder="(615) 555-0123" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5">What are you looking for?</label>
-              <div className="relative">
-                <select name="interest" className="input w-full appearance-none cursor-pointer pr-10">
-                  <option>First-Time Home Buyer</option>
-                  <option>Buying a Home</option>
-                  <option>Selling My Current Home</option>
-                  <option>Relocating to Middle Tennessee</option>
-                  <option>Investment / Rental Property</option>
-                  <option>Just Exploring / Have Questions</option>
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
-                  <svg className="w-4 h-4 text-[#718096]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
+          ) : (
+            <form onSubmit={handleLeadForm} className="grid md:grid-cols-2 gap-x-6 gap-y-5" name="contact">
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="subject" value="New website lead from Team Robert Morris" />
+              <p className="hidden" aria-hidden="true">
+                <label>
+                  Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
+              <div>
+                <label className="block text-sm font-medium mb-1.5">Full Name</label>
+                <input type="text" name="name" required className="input w-full" placeholder="Alex Rivera" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1.5">Email Address</label>
+                <input type="email" name="email" required className="input w-full" placeholder="you@email.com" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1.5">Phone Number</label>
+                <input type="tel" name="phone" className="input w-full" placeholder={TEAM_PHONE_DISPLAY} />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1.5">What are you looking for?</label>
+                <div className="relative">
+                  <select name="interest" className="input w-full appearance-none cursor-pointer pr-10">
+                    <option>First-Time Home Buyer</option>
+                    <option>Buying a Home</option>
+                    <option>Selling My Current Home</option>
+                    <option>Relocating to Middle Tennessee</option>
+                    <option>Investment / Rental Property</option>
+                    <option>Just Exploring / Have Questions</option>
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                    <svg className="w-4 h-4 text-[#718096]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium mb-1.5">Tell us a little about what you need</label>
-              <textarea name="message" rows={4} className="input w-full resize-y min-h-[110px]" placeholder="I'm looking to buy my first home in the Franklin or Nolensville area within the next 4-6 months..."></textarea>
-            </div>
-            <div className="md:col-span-2">
-              <button type="submit" className="btn-primary w-full py-4 text-lg rounded-full font-semibold mt-2">
-                Send My Request — We&apos;ll Reply Within 24 Hours
-              </button>
-              <p className="text-center text-xs text-[#718096] mt-4">Your information is private and secure. We only use it to help you personally.</p>
-            </div>
-          </form>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1.5">Tell us a little about what you need</label>
+                <textarea name="message" rows={4} className="input w-full resize-y min-h-[110px]" placeholder="I'm looking to buy my first home in the Franklin or Nolensville area within the next 4-6 months..."></textarea>
+              </div>
+              {leadStatus === 'error' && (
+                <div className="md:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+                  We couldn&apos;t send your request. Please try again, or call us at{' '}
+                  <a href={`tel:${TEAM_PHONE_TEL}`} className="font-medium underline">
+                    {TEAM_PHONE_DISPLAY}
+                  </a>
+                  .
+                </div>
+              )}
+              <div className="md:col-span-2">
+                <button
+                  type="submit"
+                  disabled={leadStatus === 'submitting'}
+                  className="btn-primary w-full py-4 text-lg rounded-full font-semibold mt-2 disabled:opacity-70"
+                >
+                  {leadStatus === 'submitting'
+                    ? 'Sending…'
+                    : "Send My Request — We'll Reply Within 24 Hours"}
+                </button>
+                <p className="text-center text-xs text-[#718096] mt-4">Your information is private and secure. We only use it to help you personally.</p>
+              </div>
+            </form>
+          )}
         </div>
 
         <div className="text-center mt-10 text-sm text-[#4A5568]">
-          Or call us directly: <a href="tel:6155550123" className="font-medium text-[#0F1C2E] hover:underline">(615) 555-0123</a> &nbsp;•&nbsp;
+          Or call us directly:{' '}
+          <a href={`tel:${TEAM_PHONE_TEL}`} className="font-medium text-[#0F1C2E] hover:underline">
+            {TEAM_PHONE_DISPLAY}
+          </a>{' '}
+          &nbsp;•&nbsp;
           <button onClick={() => alert("Calendly integration coming soon — we'll add direct booking links.")} className="font-medium text-[#0F1C2E] hover:underline">Schedule a 15-min chat</button>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-[#0F1C2E] text-white/70 py-12 text-sm">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-y-10">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-1.5 sm:gap-3 mb-4">
-              <Image
-                src="/Logo_B7.svg"
-                alt="Team Robert Morris"
-                width={44}
-                height={44}
-                className="h-8 w-8 sm:h-10 md:h-11 flex-shrink-0"
-              />
-              <Image
-                src="/Logo_wordmark_white.svg"
-                alt="Team Robert Morris — Middle Tennessee Real Estate"
-                width={300}
-                height={80}
-                className="h-5 sm:h-8 md:h-10 w-auto max-w-[140px] sm:max-w-[300px] md:max-w-[340px]"
-              />
-            </div>
-            <p className="max-w-xs">Clear guidance. Trusted expertise. Helping Middle Tennessee families move with confidence since the 1980s.</p>
-          </div>
-
-          <div className="md:col-span-3 text-sm">
-            <div className="font-medium text-white mb-3">Quick Links</div>
-            <div className="space-y-[7px]">
-              <button onClick={() => scrollToSection('first-time')} className="block hover:text-white">First-Time Buyers</button>
-              <button onClick={() => scrollToSection('buyer-resources')} className="block hover:text-white">Buyer Resources</button>
-              <button onClick={() => scrollToSection('seller-resources')} className="block hover:text-white">Seller Resources</button>
-              <button onClick={() => scrollToSection('areas')} className="block hover:text-white">Explore Areas</button>
-            </div>
-          </div>
-
-          <div className="md:col-span-4 text-sm">
-            <div className="font-medium text-white mb-3">Our Commitment</div>
-            <p className="leading-relaxed">We follow the National Association of Realtors® Code of Ethics and operate with full transparency. Your trust is our most important asset.</p>
-            <div className="mt-6 text-xs">&copy; {new Date().getFullYear()} Team Robert Morris • Onward Realty</div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter onQuickLink={scrollToSection} />
 
       {/* Floating AI Chat Button */}
       <button

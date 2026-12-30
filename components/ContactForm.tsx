@@ -58,8 +58,8 @@ export default function ContactForm() {
                 {
                   icon: Phone,
                   label: 'Call or Text',
-                  value: '(615) 555-1234',
-                  href: 'tel:+16155551234',
+                  value: '(901) 240-3606',
+                  href: 'tel:+19012403606',
                 },
                 {
                   icon: Mail,

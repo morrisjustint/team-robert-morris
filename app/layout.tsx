@@ -1,6 +1,14 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Playfair_Display, Inter } from 'next/font/google';
+import {
+  BROKER_ADDRESS,
+  BROKER_PHONE_TEL,
+  BROKERAGE_NAME,
+  SITE_URL,
+  TEAM_NAME,
+  TEAM_PHONE_TEL,
+} from '@/lib/site';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -16,7 +24,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://teamrobertmorris.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'Team Robert Morris | Middle Tennessee Real Estate Experts',
   description:
     'Trusted real estate experts helping families and first-time home buyers move smarter across Middle Tennessee — Franklin, Brentwood, Nolensville, Spring Hill, Murfreesboro, and beyond.',
@@ -24,11 +32,44 @@ export const metadata: Metadata = {
     title: 'Team Robert Morris | Middle Tennessee Real Estate',
     description:
       'Helping families move smarter across Middle Tennessee since day one.',
-    images: [{ url: 'https://bolt.new/static/og_default.png' }],
+    url: SITE_URL,
+    siteName: TEAM_NAME,
+    type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://bolt.new/static/og_default.png' }],
+    title: 'Team Robert Morris | Middle Tennessee Real Estate',
+    description:
+      'Helping families move smarter across Middle Tennessee since day one.',
+  },
+};
+
+const realEstateAgentJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: TEAM_NAME,
+  url: SITE_URL,
+  telephone: TEAM_PHONE_TEL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BROKER_ADDRESS.street,
+    addressLocality: BROKER_ADDRESS.city,
+    addressRegion: BROKER_ADDRESS.state,
+    postalCode: BROKER_ADDRESS.zip,
+    addressCountry: 'US',
+  },
+  parentOrganization: {
+    '@type': 'RealEstateAgent',
+    name: BROKERAGE_NAME,
+    telephone: BROKER_PHONE_TEL,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: BROKER_ADDRESS.street,
+      addressLocality: BROKER_ADDRESS.city,
+      addressRegion: BROKER_ADDRESS.state,
+      postalCode: BROKER_ADDRESS.zip,
+      addressCountry: 'US',
+    },
   },
 };
 
@@ -42,7 +83,15 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable}`}
     >
-      <body className={`${inter.className} antialiased`}>{children}</body>
+      <body className={`${inter.className} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(realEstateAgentJsonLd),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -89,11 +89,11 @@ export default function Footer() {
             </p>
             <div className="space-y-3">
               <a
-                href="tel:+16155551234"
+                href="tel:+19012403606"
                 className="flex items-center gap-2 text-white/60 hover:text-[#C5A46E] text-sm transition-colors"
               >
                 <Phone size={14} />
-                (615) 555-1234
+                (901) 240-3606
               </a>
               <a
                 href="mailto:hello@teamrobertmorris.com"

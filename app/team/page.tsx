@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
+import SiteFooter from '@/components/SiteFooter';
 
 type TeamMember = {
   name: string;
@@ -136,6 +137,7 @@ export default function TeamPage() {
             {team.map((member) => (
               <article
                 key={member.name}
+                id={member.name === 'Deborah Morris' ? 'deborah-morris' : undefined}
                 className="flex flex-col bg-white rounded-2xl border border-[#E5E2D9] shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
               >
                 {/* Photo — fixed square, face-safe crop */}
@@ -193,18 +195,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-[#0F1C2E] text-white/70 py-12 text-sm">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="max-w-md mx-auto mb-4">
-            Clear guidance. Trusted expertise. Helping Middle Tennessee families
-            move with confidence since the 1980s.
-          </p>
-          <div className="text-xs">
-            &copy; {new Date().getFullYear()} Team Robert Morris • Onward Realty
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

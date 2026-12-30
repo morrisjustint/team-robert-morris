@@ -42,7 +42,7 @@ const getBotResponse = (input: string): string => {
   if (q.match(/hello|hi|hey|help|start|begin/)) {
     return "Hello! I'm the Team Robert Morris AI Advisor. I'm here to answer your real estate questions about Middle Tennessee — from first-time buying to neighborhoods to the selling process. What would you like to know?";
   }
-  return "That's a great question! Our team specializes in Middle Tennessee real estate and we'd love to give you a personalized answer. For the most accurate advice for your specific situation, I'd recommend reaching out directly — you can use the Contact form below or call us at (615) 555-1234. We respond to every inquiry within 1 business hour.";
+  return "That's a great question! Our team specializes in Middle Tennessee real estate and we'd love to give you a personalized answer. For the most accurate advice for your specific situation, I'd recommend reaching out directly — you can use the Contact form below or call us at (901) 240-3606. We respond to every inquiry within 1 business hour.";
 };
 
 const suggestedQuestions = [
