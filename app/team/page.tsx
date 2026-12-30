@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import SiteFooter from '@/components/SiteFooter';
+import { SITE_URL, TEAM_NAME } from '@/lib/site';
 
 type TeamMember = {
   name: string;
@@ -76,10 +77,34 @@ const team: TeamMember[] = [
   },
 ];
 
+const teamTitle = 'Meet the Core Team | Team Robert Morris — Onward Real Estate';
+const teamDescription =
+  'Multi-generational expertise serving Murfreesboro, Spring Hill, Nolensville, Franklin, Brentwood, College Grove and greater Middle Tennessee.';
+
 export const metadata = {
-  title: 'Meet the Core Team | Team Robert Morris — Onward Real Estate',
-  description:
-    'Multi-generational expertise serving Murfreesboro, Spring Hill, Nolensville, Franklin, Brentwood, College Grove and greater Middle Tennessee.',
+  title: teamTitle,
+  description: teamDescription,
+  openGraph: {
+    title: teamTitle,
+    description: teamDescription,
+    url: `${SITE_URL}/team`,
+    siteName: TEAM_NAME,
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Team Robert Morris | Middle Tennessee Real Estate',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: teamTitle,
+    description: teamDescription,
+    images: ['/og-image.png'],
+  },
 };
 
 export default function TeamPage() {
