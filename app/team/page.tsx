@@ -29,9 +29,9 @@ const team: TeamMember[] = [
   {
     name: 'Deborah Morris',
     role: 'Co-Founder & Director of Operations & Administration',
-    credentials: 'BS, SRS, PSA',
+    credentials: 'BS, ABR, SRES, PSA',
     bio: [
-      'Deborah Morris is a dedicated REALTOR® member of TeamRobertMorris with Onward Real Estate, proudly serving clients throughout Middle Tennessee. She is a graduate of Middle Tennessee State University, holds a Bachelor of Science degree along with the Seller Representative Specialist (SRS) designation and Pricing Strategy Advisor (PSA) certification in real estate.',
+      'Deborah Morris is a dedicated REALTOR® member of TeamRobertMorris with Onward Real Estate, proudly serving clients throughout Middle Tennessee. She is a graduate of Middle Tennessee State University, holds a Bachelor of Science degree along with the Accredited Buyer\'s Representative (ABR) and Seniors Real Estate Specialist (SRES) designations and the Pricing Strategy Advisor (PSA) certification in real estate.',
       'Deborah assisted our veterans and their families for over 16 years with the U.S. Department of Veterans Affairs, Murfreesboro location, where she served with distinction. She continues to share her decades of experience, professionalism, and passion for helping others with achieving the goal of homeownership for buyers and sellers in real estate.',
       'She has high integrity, and a strong commitment to personalized service while doing the right thing.',
       'Deborah combines her extensive life experience with a client-first approach to guide and support everyone through real estate processes.',
